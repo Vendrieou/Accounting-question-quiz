@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Akuntansi Syariah — PSAK 105 & ISAK 101</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6C0;
+    --dark: #0F0E0C;
+    --dark-2: #1A1915;
+    --dark-3: #252420;
+    --dark-4: #312F29;
+    --cream: #F0EAD6;
+    --cream-2: #E8DFC8;
+    --text: #2C2A22;
+    --text-muted: #7A7060;
+    --green: #4A7C59;
+    --green-light: #6BA882;
+    --red: #8B3A3A;
+    --red-light: #C46060;
+    --blue-accent: #3A5F8B;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–dark);
+color: var(–cream);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* HERO HEADER */
+.hero {
+position: relative;
+background: var(–dark-2);
+padding: 60px 40px 50px;
+text-align: center;
+overflow: hidden;
+border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+top: -60px; left: 50%;
+transform: translateX(-50%);
+width: 600px; height: 300px;
+background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-badge {
+display: inline-block;
+background: rgba(201,168,76,0.12);
+border: 1px solid rgba(201,168,76,0.35);
+color: var(–gold);
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 3px;
+text-transform: uppercase;
+padding: 6px 18px;
+border-radius: 2px;
+margin-bottom: 24px;
+animation: fadeDown 0.6s ease both;
+}
+
+.hero-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 5vw, 3.8rem);
+font-weight: 900;
+color: var(–cream);
+line-height: 1.1;
+margin-bottom: 12px;
+animation: fadeDown 0.7s ease both;
+}
+
+.hero-title span {
+color: var(–gold);
+font-style: italic;
+}
+
+.hero-subtitle {
+font-size: 15px;
+color: var(–text-muted);
+letter-spacing: 0.5px;
+margin-bottom: 36px;
+animation: fadeDown 0.8s ease both;
+}
+
+.hero-tags {
+display: flex;
+gap: 10px;
+justify-content: center;
+flex-wrap: wrap;
+animation: fadeDown 0.9s ease both;
+}
+
+.tag {
+background: var(–dark-3);
+border: 1px solid var(–dark-4);
+color: var(–text-muted);
+font-size: 12px;
+padding: 5px 14px;
+border-radius: 20px;
+font-family: ‘DM Mono’, monospace;
+}
+
+.tag.gold { border-color: rgba(201,168,76,0.3); color: var(–gold); }
+
+/* STATS BAR */
+.stats-bar {
+display: flex;
+justify-content: center;
+gap: 0;
+background: var(–dark-3);
+border-bottom: 1px solid var(–dark-4);
+animation: fadeDown 1s ease both;
+}
+
+.stat {
+flex: 1;
+max-width: 180px;
+padding: 18px 20px;
+text-align: center;
+border-right: 1px solid var(–dark-4);
+}
+.stat:last-child { border-right: none; }
+
+.stat-number {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+font-weight: 700;
+color: var(–gold);
+line-height: 1;
+}
+
+.stat-label {
+font-size: 11px;
+color: var(–text-muted);
+margin-top: 4px;
+letter-spacing: 1px;
+text-transform: uppercase;
+font-family: ‘DM Mono’, monospace;
+}
+
+/* SCORE TRACKER */
+.score-tracker {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(15,14,12,0.95);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(201,168,76,0.15);
+padding: 12px 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.score-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: var(–text-muted);
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.score-display {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.score-count {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+color: var(–gold);
+font-weight: 700;
+}
+
+.progress-bar {
+width: 200px;
+height: 4px;
+background: var(–dark-4);
+border-radius: 2px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–gold), var(–gold-light));
+border-radius: 2px;
+transition: width 0.4s ease;
+width: 0%;
+}
+
+/* MAIN CONTENT */
+.container {
+max-width: 860px;
+margin: 0 auto;
+padding: 50px 24px 80px;
+}
+
+/* SECTION HEADER */
+.section-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 32px;
+padding-bottom: 20px;
+border-bottom: 1px solid var(–dark-4);
+}
+
+.section-icon {
+width: 48px; height: 48px;
+border-radius: 12px;
+display: flex; align-items: center; justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+
+.section-icon.blue { background: rgba(58,95,139,0.2); border: 1px solid rgba(58,95,139,0.4); }
+.section-icon.amber { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35); }
+
+.section-info {}
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+color: var(–cream);
+font-weight: 700;
+}
+.section-desc {
+font-size: 13px;
+color: var(–text-muted);
+margin-top: 3px;
+}
+
+/* QUESTION CARD */
+.question-card {
+background: var(–dark-2);
+border: 1px solid var(–dark-4);
+border-radius: 16px;
+margin-bottom: 20px;
+overflow: hidden;
+transition: border-color 0.3s ease;
+animation: slideUp 0.5s ease both;
+}
+
+.question-card:hover { border-color: rgba(201,168,76,0.2); }
+
+.question-card.answered-correct { border-color: rgba(74,124,89,0.5); }
+.question-card.answered-wrong { border-color: rgba(139,58,58,0.5); }
+
+.question-header {
+padding: 22px 24px 18px;
+cursor: default;
+}
+
+.question-meta {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 12px;
+}
+
+.q-number {
+background: var(–dark-4);
+color: var(–gold);
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+font-weight: 500;
+padding: 3px 10px;
+border-radius: 4px;
+letter-spacing: 1px;
+}
+
+.q-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–text-muted);
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+
+.q-status {
+margin-left: auto;
+font-size: 18px;
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.question-card.answered-correct .q-status { opacity: 1; }
+.question-card.answered-wrong .q-status { opacity: 1; }
+
+.question-text {
+font-size: 15px;
+line-height: 1.65;
+color: var(–cream);
+font-weight: 400;
+}
+
+/* OPTIONS */
+.options-grid {
+padding: 0 24px 20px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.option-btn {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+background: var(–dark-3);
+border: 1px solid var(–dark-4);
+border-radius: 10px;
+padding: 13px 16px;
+cursor: pointer;
+text-align: left;
+transition: all 0.2s ease;
+width: 100%;
+font-family: ‘DM Sans’, sans-serif;
+color: var(–cream-2);
+font-size: 14px;
+line-height: 1.5;
+}
+
+.option-btn:hover:not(:disabled) {
+background: var(–dark-4);
+border-color: rgba(201,168,76,0.3);
+color: var(–cream);
+}
+
+.option-btn:disabled { cursor: default; }
+
+.option-letter {
+flex-shrink: 0;
+width: 26px; height: 26px;
+border-radius: 6px;
+background: var(–dark-4);
+border: 1px solid rgba(255,255,255,0.08);
+display: flex; align-items: center; justify-content: center;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+font-weight: 500;
+color: var(–text-muted);
+transition: all 0.2s;
+margin-top: 1px;
+}
+
+.option-btn.selected .option-letter {
+background: rgba(201,168,76,0.2);
+border-color: var(–gold);
+color: var(–gold);
+}
+
+.option-btn.correct {
+background: rgba(74,124,89,0.15);
+border-color: rgba(74,124,89,0.5);
+color: var(–cream);
+}
+
+.option-btn.correct .option-letter {
+background: var(–green);
+border-color: var(–green);
+color: white;
+}
+
+.option-btn.wrong {
+background: rgba(139,58,58,0.15);
+border-color: rgba(139,58,58,0.5);
+color: var(–text-muted);
+}
+
+.option-btn.wrong .option-letter {
+background: var(–red);
+border-color: var(–red);
+color: white;
+}
+
+.option-text { flex: 1; }
+
+/* ANSWER REVEAL */
+.answer-section {
+border-top: 1px solid var(–dark-4);
+overflow: hidden;
+max-height: 0;
+transition: max-height 0.4s ease;
+}
+
+.answer-section.open { max-height: 600px; }
+
+.answer-inner {
+padding: 20px 24px 24px;
+}
+
+.answer-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–text-muted);
+margin-bottom: 10px;
+}
+
+.answer-correct-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(74,124,89,0.2);
+border: 1px solid rgba(74,124,89,0.4);
+color: var(–green-light);
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+font-weight: 500;
+padding: 5px 12px;
+border-radius: 6px;
+margin-bottom: 14px;
+letter-spacing: 1px;
+}
+
+.pembahasan-box {
+background: var(–dark-3);
+border-left: 3px solid var(–gold);
+border-radius: 0 10px 10px 0;
+padding: 16px 18px;
+font-size: 14px;
+line-height: 1.7;
+color: var(–cream-2);
+}
+
+.pembahasan-box strong {
+color: var(–gold-light);
+}
+
+.jurnal-box {
+background: var(–dark);
+border: 1px solid var(–dark-4);
+border-radius: 8px;
+padding: 14px 16px;
+margin-top: 12px;
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: var(–gold-pale);
+line-height: 1.8;
+}
+
+.jurnal-box .dr { color: #8BBFDF; }
+.jurnal-box .cr { color: #A8D5A2; padding-left: 24px; }
+.jurnal-box .amount { color: var(–gold-light); float: right; }
+
+/* REVEAL BTN */
+.reveal-btn {
+display: flex;
+align-items: center;
+gap: 8px;
+background: none;
+border: 1px solid rgba(201,168,76,0.25);
+color: var(–gold);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+padding: 9px 18px;
+border-radius: 8px;
+cursor: pointer;
+margin: 4px 24px 20px;
+transition: all 0.2s ease;
+letter-spacing: 0.3px;
+}
+
+.reveal-btn:hover {
+background: rgba(201,168,76,0.08);
+border-color: rgba(201,168,76,0.5);
+}
+
+.reveal-btn.active {
+background: rgba(201,168,76,0.1);
+border-color: rgba(201,168,76,0.4);
+}
+
+.reveal-icon {
+font-size: 14px;
+transition: transform 0.3s;
+}
+
+.reveal-btn.active .reveal-icon {
+transform: rotate(180deg);
+}
+
+/* SECTION DIVIDER */
+.section-divider {
+margin: 50px 0 40px;
+}
+
+/* FINAL SCORE */
+.final-score-card {
+background: var(–dark-2);
+border: 1px solid rgba(201,168,76,0.25);
+border-radius: 20px;
+padding: 48px 40px;
+text-align: center;
+margin-top: 60px;
+position: relative;
+overflow: hidden;
+display: none;
+}
+
+.final-score-card.visible { display: block; }
+
+.final-score-card::before {
+content: ‘’;
+position: absolute;
+top: -80px; left: 50%;
+transform: translateX(-50%);
+width: 400px; height: 300px;
+background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.final-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 3px;
+color: var(–text-muted);
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+.final-number {
+font-family: ‘Playfair Display’, serif;
+font-size: 80px;
+font-weight: 900;
+color: var(–gold);
+line-height: 1;
+margin-bottom: 8px;
+}
+
+.final-total {
+font-size: 18px;
+color: var(–text-muted);
+margin-bottom: 24px;
+}
+
+.final-grade {
+display: inline-block;
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+font-style: italic;
+color: var(–cream);
+margin-bottom: 32px;
+}
+
+.grade-bars {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-bottom: 32px;
+}
+
+.grade-bar {
+width: 32px;
+height: 8px;
+border-radius: 4px;
+background: var(–dark-4);
+transition: background 0.3s;
+}
+
+.grade-bar.filled { background: var(–gold); }
+
+.reset-btn {
+background: var(–gold);
+color: var(–dark);
+border: none;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+padding: 13px 32px;
+border-radius: 10px;
+cursor: pointer;
+letter-spacing: 0.5px;
+transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+background: var(–gold-light);
+transform: translateY(-1px);
+}
+
+/* SUBMIT AREA */
+.submit-area {
+text-align: center;
+margin-top: 50px;
+padding: 40px;
+background: var(–dark-2);
+border-radius: 16px;
+border: 1px dashed rgba(201,168,76,0.2);
+}
+
+.submit-info {
+font-size: 14px;
+color: var(–text-muted);
+margin-bottom: 20px;
+}
+
+.submit-count {
+font-family: ‘Playfair Display’, serif;
+font-size: 36px;
+color: var(–gold);
+font-weight: 700;
+display: block;
+margin-bottom: 4px;
+}
+
+.submit-btn {
+background: linear-gradient(135deg, var(–gold) 0%, var(–gold-light) 100%);
+color: var(–dark);
+border: none;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+padding: 15px 40px;
+border-radius: 12px;
+cursor: pointer;
+letter-spacing: 0.5px;
+transition: all 0.2s ease;
+box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+}
+
+.submit-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+}
+
+.submit-btn:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+transform: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(20px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+.footer {
+text-align: center;
+padding: 40px;
+border-top: 1px solid var(–dark-4);
+color: var(–text-muted);
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+.hero { padding: 40px 20px 36px; }
+.score-tracker { padding: 12px 20px; }
+.progress-bar { width: 100px; }
+.container { padding: 30px 16px 60px; }
+.stats-bar { gap: 0; }
+.stat { padding: 14px 12px; }
+.stat-number { font-size: 22px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">📖 Modul Akuntansi Syariah</div>
+  <h1 class="hero-title">Latihan Soal <span>Akuntansi</span><br>Syariah</h1>
+  <p class="hero-subtitle">PSAK 105 — Mudharabah &nbsp;·&nbsp; ISAK 101 — Murabahah</p>
+  <div class="hero-tags">
+    <span class="tag gold">20 Soal Pilihan Ganda</span>
+    <span class="tag">Klik jawaban untuk menilai</span>
+    <span class="tag">Lihat pembahasan tiap soal</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number">20</div><div class="stat-label">Total Soal</div></div>
+  <div class="stat"><div class="stat-number">2</div><div class="stat-label">Standar</div></div>
+  <div class="stat"><div class="stat-number" id="statAnswered">0</div><div class="stat-label">Dijawab</div></div>
+  <div class="stat"><div class="stat-number" id="statScore">0</div><div class="stat-label">Benar</div></div>
+</div>
+
+<div class="score-tracker">
+  <span class="score-label">Progress Kuis</span>
+  <div class="score-display">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="score-count" id="scoreCount">0 / 20</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION A -->
+
+  <div class="section-header">
+    <div class="section-icon blue">🔷</div>
+    <div class="section-info">
+      <div class="section-title">Bagian A — PSAK 105: Mudharabah</div>
+      <div class="section-desc">10 soal · Akad kerjasama bagi hasil antara shahibul maal & mudharib</div>
+    </div>
+  </div>
+
+  <div id="questions-a"></div>
+
+  <div class="section-divider">
+    <div class="section-header">
+      <div class="section-icon amber">🔶</div>
+      <div class="section-info">
+        <div class="section-title">Bagian B — ISAK 101: Murabahah</div>
+        <div class="section-desc">10 soal · Jual beli dengan menyebutkan harga pokok & margin</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="questions-b"></div>
+
+  <div class="submit-area" id="submitArea">
+    <span class="submit-count" id="submitCount">0 / 20</span>
+    <div class="submit-info">soal telah dijawab — kerjakan semua soal untuk melihat nilai akhir</div>
+    <button class="submit-btn" id="submitBtn" onclick="showFinalScore()" disabled>Lihat Nilai Akhir</button>
+  </div>
+
+  <div class="final-score-card" id="finalScore">
+    <div class="final-label">Nilai Akhir Anda</div>
+    <div class="final-number" id="finalNumber">0</div>
+    <div class="final-total" id="finalTotal">dari 20 soal benar</div>
+    <div class="final-grade" id="finalGrade"></div>
+    <div class="grade-bars" id="gradeBars"></div>
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:28px;" id="finalMessage"></p>
+    <button class="reset-btn" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+  </div>
+
+</div>
+
+<div class="footer">MODUL AKUNTANSI SYARIAH · PSAK 105 & ISAK 101 · STANDAR IAI</div>
+
+<script>
+const questions = [
+  // BAGIAN A - PSAK 105
+  {
+    id: 1, part: 'a', tag: 'PSAK 105',
+    text: 'Bank Syariah Amanah memberikan modal mudharabah kepada Pak Reza sebesar Rp200.000.000 dalam bentuk kas. Jurnal yang dibuat oleh Bank (shahibul maal) saat penyerahan modal adalah...',
+    options: [
+      'Dr. Investasi Mudharabah 200 jt | Cr. Kas 200 jt',
+      'Dr. Kas 200 jt | Cr. Dana Syirkah Temporer 200 jt',
+      'Dr. Piutang Mudharabah 200 jt | Cr. Kas 200 jt',
+      'Dr. Beban Mudharabah 200 jt | Cr. Kas 200 jt'
+    ],
+    answer: 0,
+    pembahasan: 'Dari sisi <strong>shahibul maal (bank)</strong>, penyerahan modal dicatat sebagai <strong>Investasi Mudharabah</strong> (aset) karena bank mengharapkan return. Kas berkurang karena diserahkan. Pilihan B adalah jurnal sisi mudharib, bukan bank.',
+    jurnal: `<span class="dr">Dr. Investasi Mudharabah <span class="amount">200.000.000</span></span>
+<span class="cr">Cr. Kas <span class="amount">200.000.000</span></span>`
+  },
+  {
+    id: 2, part: 'a', tag: 'PSAK 105',
+    text: 'Dalam mudharabah muqayyadah, yang membedakannya dari mudharabah muthlaqah adalah...',
+    options: [
+      'Modal diserahkan dalam bentuk aset non-kas',
+      'Pengelola (mudharib) bebas mengelola dana tanpa syarat',
+      'Terdapat pembatasan jenis usaha atau wilayah dari pemilik dana',
+      'Keuntungan dibagi rata antara shahibul maal dan mudharib'
+    ],
+    answer: 2,
+    pembahasan: '<strong>Mudharabah Muqayyadah</strong> = ada ikatan/pembatasan dari shahibul maal kepada mudharib, misalnya hanya boleh usaha perdagangan, atau hanya di kota tertentu. Sedangkan <strong>Mudharabah Muthlaqah</strong> = mudharib bebas mengelola usaha apapun yang halal tanpa batasan.',
+    jurnal: null
+  },
+  {
+    id: 3, part: 'a', tag: 'PSAK 105',
+    text: 'Pak Reza (mudharib) mengelola usaha konveksi dengan modal Rp200 jt dari bank. Pada akhir tahun, usaha menghasilkan laba Rp60.000.000 dengan nisbah bagi hasil 70% (bank) : 30% (Pak Reza). Berapa bagian keuntungan bank?',
+    options: ['Rp18.000.000', 'Rp42.000.000', 'Rp60.000.000', 'Rp30.000.000'],
+    answer: 1,
+    pembahasan: 'Bagi hasil dihitung dari <strong>laba</strong>, bukan dari pokok modal. Bagian bank = 70% × Rp60.000.000 = <strong>Rp42.000.000</strong>. Bagian Pak Reza = 30% × Rp60.000.000 = Rp18.000.000. Nisbah disepakati di awal akad.',
+    jurnal: null
+  },
+  {
+    id: 4, part: 'a', tag: 'PSAK 105',
+    text: 'Modal mudharabah berupa mesin jahit diserahkan dengan nilai buku Rp80 jt, namun nilai wajarnya Rp95 jt. Selisih Rp15 jt diakui oleh shahibul maal sebagai...',
+    options: [
+      'Pendapatan lain-lain',
+      'Cadangan revaluasi',
+      'Keuntungan penyerahan aset mudharabah',
+      'Beban mudharabah'
+    ],
+    answer: 2,
+    pembahasan: 'Menurut PSAK 105, modal non-kas dinilai sebesar <strong>nilai wajar</strong> saat penyerahan. Selisih antara nilai wajar (Rp95 jt) dan nilai buku (Rp80 jt) sebesar Rp15 jt diakui sebagai <strong>keuntungan penyerahan aset</strong> di sisi shahibul maal.',
+    jurnal: `<span class="dr">Dr. Investasi Mudharabah <span class="amount">95.000.000</span></span>
+<span class="cr">Cr. Aset (Mesin) <span class="amount">80.000.000</span></span>
+<span class="cr">Cr. Keuntungan Penyerahan Aset <span class="amount">15.000.000</span></span>`
+  },
+  {
+    id: 5, part: 'a', tag: 'PSAK 105',
+    text: 'Usaha mudharabah mengalami kerugian Rp30 jt akibat bencana banjir (bukan kelalaian mudharib). Siapa yang menanggung kerugian tersebut?',
+    options: [
+      'Mudharib sepenuhnya',
+      'Shahibul maal sepenuhnya',
+      'Dibagi sesuai nisbah keuntungan',
+      'Ditanggung bersama 50:50'
+    ],
+    answer: 1,
+    pembahasan: 'Prinsip dasar mudharabah: kerugian yang bukan disebabkan kelalaian/kecurangan mudharib ditanggung oleh <strong>shahibul maal</strong> sepenuhnya. Ini karena shahibul maal menyediakan modal, sementara mudharib sudah "merugi" tenaga dan waktunya. Nisbah hanya berlaku untuk KEUNTUNGAN, bukan kerugian.',
+    jurnal: `<span class="dr">Dr. Kerugian Mudharabah <span class="amount">30.000.000</span></span>
+<span class="cr">Cr. Investasi Mudharabah <span class="amount">30.000.000</span></span>`
+  },
+  {
+    id: 6, part: 'a', tag: 'PSAK 105',
+    text: 'Sisi mudharib: saat menerima modal kas dari shahibul maal, jurnal yang tepat adalah...',
+    options: [
+      'Dr. Kas | Cr. Utang Mudharabah',
+      'Dr. Kas | Cr. Dana Syirkah Temporer',
+      'Dr. Investasi Mudharabah | Cr. Kas',
+      'Dr. Kas | Cr. Pendapatan Mudharabah'
+    ],
+    answer: 1,
+    pembahasan: 'Mudharib mencatat modal yang diterima sebagai <strong>Dana Syirkah Temporer (DST)</strong> — bukan hutang biasa karena bukan kewajiban pasti, melainkan modal yang harus dikelola dan dikembalikan. DST adalah ekuitas yang sifatnya temporer (sementara, hingga akad berakhir).',
+    jurnal: `<span class="dr">Dr. Kas <span class="amount">200.000.000</span></span>
+<span class="cr">Cr. Dana Syirkah Temporer <span class="amount">200.000.000</span></span>`
+  },
+  {
+    id: 7, part: 'a', tag: 'PSAK 105',
+    text: 'Mudharabah musytarakah berbeda dari mudharabah biasa karena...',
+    options: [
+      'Tidak ada pembagian keuntungan',
+      'Mudharib ikut menyertakan sebagian modalnya sendiri',
+      'Hanya bank sentral yang boleh menjadi shahibul maal',
+      'Modal hanya boleh berupa uang tunai'
+    ],
+    answer: 1,
+    pembahasan: '<strong>Mudharabah Musytarakah</strong> = mudharib tidak hanya mengelola, tapi juga ikut menyertakan sebagian modalnya ke dalam usaha. Ini menciptakan struktur hybrid antara mudharabah dan musyarakah. Pengelola mendapat dua bagian: sebagai mudharib (dari keuntungan pengelolaan) dan sebagai mitra (dari penyertaan modal).',
+    jurnal: null
+  },
+  {
+    id: 8, part: 'a', tag: 'PSAK 105',
+    text: 'Kerugian mudharabah sebesar Rp50 jt terjadi karena kecurangan mudharib yang terbukti. Perlakuan akuntansinya adalah...',
+    options: [
+      'Kerugian ditanggung shahibul maal, dicatat sebagai beban',
+      'Kerugian ditanggung mudharib, dicatat sebagai piutang kepada mudharib',
+      'Kerugian dibagi sesuai nisbah',
+      'Kerugian diabaikan karena force majeure'
+    ],
+    answer: 1,
+    pembahasan: 'Jika kerugian terjadi akibat <strong>kelalaian atau kecurangan mudharib</strong>, maka mudharib wajib menanggung kerugian tersebut. Dari sisi shahibul maal, kerugian ini dicatat sebagai <strong>piutang kepada mudharib</strong> karena mudharib berkewajiban mengganti.',
+    jurnal: `<span class="dr">Dr. Piutang kepada Mudharib <span class="amount">50.000.000</span></span>
+<span class="cr">Cr. Investasi Mudharabah <span class="amount">50.000.000</span></span>`
+  },
+  {
+    id: 9, part: 'a', tag: 'PSAK 105',
+    text: 'Investasi mudharabah awal Rp500 jt. Setelah rugi Rp80 jt (bukan kelalaian), nilai investasi mudharabah di laporan shahibul maal menjadi...',
+    options: ['Rp580.000.000', 'Rp500.000.000', 'Rp420.000.000', 'Rp80.000.000'],
+    answer: 2,
+    pembahasan: 'Kerugian yang bukan akibat kelalaian mudharib langsung <strong>mengurangi nilai investasi mudharabah</strong> di sisi shahibul maal. Nilai baru = Rp500 jt − Rp80 jt = <strong>Rp420.000.000</strong>. Ini mencerminkan berkurangnya modal yang dikelola.',
+    jurnal: `<span class="dr">Dr. Kerugian Investasi Mudharabah <span class="amount">80.000.000</span></span>
+<span class="cr">Cr. Investasi Mudharabah <span class="amount">80.000.000</span></span>
+<br>Saldo Investasi = 500jt - 80jt = <span style="color:var(--gold-light)">420.000.000</span>`
+  },
+  {
+    id: 10, part: 'a', tag: 'PSAK 105',
+    text: 'Akad mudharabah berakhir. Modal Rp200 jt dikembalikan utuh ditambah keuntungan Rp40 jt. Jurnal shahibul maal saat menerima pengembalian adalah...',
+    options: [
+      'Dr. Kas 240 jt | Cr. Investasi Mudharabah 200 jt | Cr. Pendapatan Bagi Hasil 40 jt',
+      'Dr. Kas 200 jt | Cr. Investasi Mudharabah 200 jt',
+      'Dr. Investasi Mudharabah 240 jt | Cr. Kas 240 jt',
+      'Dr. Kas 240 jt | Cr. Pendapatan Mudharabah 240 jt'
+    ],
+    answer: 0,
+    pembahasan: 'Saat akad berakhir dan modal dikembalikan beserta keuntungan: <strong>Kas bertambah Rp240 jt</strong>. Investasi Mudharabah dihapus Rp200 jt (modal kembali). Selisih Rp40 jt diakui sebagai <strong>Pendapatan Bagi Hasil</strong>. Pemisahan ini penting agar laporan keuangan informatif.',
+    jurnal: `<span class="dr">Dr. Kas <span class="amount">240.000.000</span></span>
+<span class="cr">Cr. Investasi Mudharabah <span class="amount">200.000.000</span></span>
+<span class="cr">Cr. Pendapatan Bagi Hasil Mudharabah <span class="amount">40.000.000</span></span>`
+  },
+
+  // BAGIAN B - ISAK 101
+  {
+    id: 11, part: 'b', tag: 'ISAK 101',
+    text: 'Unsur yang wajib ada dalam akad murabahah adalah...',
+    options: [
+      'Penyerahan modal secara bertahap',
+      'Penjual menyebutkan harga pokok dan margin keuntungan secara transparan',
+      'Pembeli membayar lunas di muka',
+      'Barang diserahkan setelah akad selesai seluruhnya'
+    ],
+    answer: 1,
+    pembahasan: 'Esensi <strong>murabahah</strong> adalah transparansi harga: penjual WAJIB memberitahu harga pokok pembelian dan keuntungan yang diambil. Ini yang membedakannya dari jual beli biasa. Nasabah harus tahu berapa harga pokok dan berapa margin bank — tidak boleh disembunyikan.',
+    jurnal: null
+  },
+  {
+    id: 12, part: 'b', tag: 'ISAK 101',
+    text: 'Bank Syariah membeli kendaraan seharga Rp180 jt lalu dijual ke nasabah dengan margin Rp36 jt secara cicilan. Jurnal saat akad murabahah ditandatangani (sisi bank) adalah...',
+    options: [
+      'Dr. Piutang Murabahah 216 jt | Cr. Aset Murabahah 180 jt | Cr. Margin Ditangguhkan 36 jt',
+      'Dr. Piutang Murabahah 180 jt | Cr. Kas 180 jt',
+      'Dr. Aset Murabahah 216 jt | Cr. Kas 216 jt',
+      'Dr. Kas 216 jt | Cr. Pendapatan Murabahah 216 jt'
+    ],
+    answer: 0,
+    pembahasan: 'Saat akad ditandatangani, bank mengakui <strong>Piutang Murabahah</strong> sebesar harga jual total (Rp216 jt). Aset Murabahah dihapus (berpindah ke nasabah). Margin Rp36 jt belum diakui pendapatan — ditangguhkan karena akan diakui secara bertahap sesuai cicilan.',
+    jurnal: `<span class="dr">Dr. Piutang Murabahah <span class="amount">216.000.000</span></span>
+<span class="cr">Cr. Aset Murabahah <span class="amount">180.000.000</span></span>
+<span class="cr">Cr. Margin Murabahah Ditangguhkan <span class="amount">36.000.000</span></span>`
+  },
+  {
+    id: 13, part: 'b', tag: 'ISAK 101',
+    text: 'Margin murabahah ditangguhkan diakui sebagai pendapatan menggunakan metode...',
+    options: [
+      'FIFO',
+      'Anuitas atau proporsional',
+      'Langsung sekaligus saat akad',
+      'Rata-rata tertimbang'
+    ],
+    answer: 1,
+    pembahasan: 'ISAK 101 mengizinkan dua metode: (1) <strong>Metode Anuitas</strong> — mengakui lebih banyak di awal periode (seperti effective interest method), atau (2) <strong>Metode Proporsional</strong> — pengakuan merata setiap periode. Kedua metode valid, bank memilih sesuai kebijakan akuntansi dan harus konsisten.',
+    jurnal: null
+  },
+  {
+    id: 14, part: 'b', tag: 'ISAK 101',
+    text: 'Nasabah membayar uang muka (urbun) Rp20 jt sebelum akad murabahah. Jika akad jadi dilaksanakan, uang muka tersebut diperlakukan sebagai...',
+    options: [
+      'Pendapatan bank langsung',
+      'Pengurang piutang murabahah',
+      'Jaminan yang dikembalikan penuh',
+      'Beban nasabah yang hangus'
+    ],
+    answer: 1,
+    pembahasan: 'Jika akad murabahah jadi dilaksanakan, <strong>urbun (uang muka)</strong> diperhitungkan sebagai bagian dari pembayaran dan <strong>mengurangi total piutang murabahah</strong>. Misal piutang Rp216 jt dikurangi urbun Rp20 jt → sisa piutang Rp196 jt.',
+    jurnal: `<span class="dr">Dr. Uang Muka Murabahah <span class="amount">20.000.000</span></span>
+<span class="cr">Cr. Piutang Murabahah <span class="amount">20.000.000</span></span>`
+  },
+  {
+    id: 15, part: 'b', tag: 'ISAK 101',
+    text: 'Nasabah membayar urbun Rp20 jt namun kemudian membatalkan akad. Bank telah mengeluarkan biaya riil Rp8 jt untuk memproses pembelian aset. Sisa urbun yang dikembalikan ke nasabah adalah...',
+    options: [
+      'Rp0 (hangus semua)',
+      'Rp20.000.000 (dikembalikan penuh)',
+      'Rp12.000.000',
+      'Rp8.000.000'
+    ],
+    answer: 2,
+    pembahasan: 'Jika nasabah <strong>membatalkan akad</strong>, urbun dikembalikan dikurangi biaya riil yang sudah dikeluarkan bank. Sisa = Rp20 jt − Rp8 jt = <strong>Rp12.000.000</strong> dikembalikan ke nasabah. Bank tidak boleh mengambil lebih dari kerugian nyata yang dialami.',
+    jurnal: `<span class="dr">Dr. Uang Muka Murabahah <span class="amount">20.000.000</span></span>
+<span class="cr">Cr. Kas (dikembalikan nasabah) <span class="amount">12.000.000</span></span>
+<span class="cr">Cr. Pendapatan (pengganti biaya) <span class="amount">8.000.000</span></span>`
+  },
+  {
+    id: 16, part: 'b', tag: 'ISAK 101',
+    text: 'Diskon yang diperoleh bank dari supplier setelah akad murabahah ditandatangani, menurut ISAK 101 diperlakukan sebagai...',
+    options: [
+      'Pendapatan bank',
+      'Hak nasabah (pengurang utang nasabah)',
+      'Cadangan kerugian piutang',
+      'Penambah margin bank'
+    ],
+    answer: 1,
+    pembahasan: 'Diskon yang diterima <strong>setelah akad</strong> murabahah sudah ditandatangani menjadi <strong>hak nasabah</strong> — harus dikurangkan dari utang nasabah. Ini karena harga sudah disepakati berdasarkan harga pokok tertentu; jika harga pokok berubah (turun karena diskon), nasabah berhak mendapat manfaatnya.',
+    jurnal: null
+  },
+  {
+    id: 17, part: 'b', tag: 'ISAK 101',
+    text: 'Murabahah tanpa pesanan (tanpa wakalah) artinya...',
+    options: [
+      'Bank membeli aset atas permintaan dan sebagai wakil nasabah',
+      'Bank sudah memiliki aset sebelum ada permintaan nasabah',
+      'Nasabah membeli langsung dari supplier',
+      'Tidak ada penyebutan harga pokok'
+    ],
+    answer: 1,
+    pembahasan: '<strong>Murabahah tanpa pesanan</strong>: bank sudah memiliki stok aset terlebih dahulu (tidak berdasarkan pesanan nasabah). Bank lalu menjual ke nasabah dengan murabahah. Berbeda dengan <strong>murabahah dengan pesanan</strong> di mana bank baru membeli aset setelah ada permintaan dari nasabah.',
+    jurnal: null
+  },
+  {
+    id: 18, part: 'b', tag: 'ISAK 101',
+    text: 'Total piutang murabahah Rp120 jt (pokok Rp100 jt + margin Rp20 jt), cicilan 12 bulan sama besar. Dengan metode proporsional, pengakuan pendapatan margin per bulan adalah...',
+    options: ['Rp10.000.000', 'Rp1.666.667', 'Rp8.333.333', 'Rp100.000.000'],
+    answer: 1,
+    pembahasan: 'Metode <strong>proporsional</strong>: margin diakui merata setiap bulan. Margin per bulan = Rp20.000.000 ÷ 12 = <strong>Rp1.666.667</strong>. Bukan Rp10 jt (itu cicilan total per bulan = Rp120 jt ÷ 12). Margin adalah keuntungan, bukan seluruh cicilan.',
+    jurnal: `<span class="dr">Dr. Margin Murabahah Ditangguhkan <span class="amount">1.666.667</span></span>
+<span class="cr">Cr. Pendapatan Margin Murabahah <span class="amount">1.666.667</span></span>`
+  },
+  {
+    id: 19, part: 'b', tag: 'ISAK 101',
+    text: 'Dalam murabahah dengan wakalah, nasabah bertindak sebagai...',
+    options: [
+      'Penjual aset kepada bank',
+      'Wakil bank untuk membeli aset dari supplier',
+      'Penjamin (kafil) transaksi',
+      'Pemilik dana (shahibul maal)'
+    ],
+    answer: 1,
+    pembahasan: 'Dalam <strong>murabahah bil wakalah</strong>, bank mewakilkan kepada nasabah untuk membeli aset dari supplier atas nama bank. Nasabah sebagai <strong>wakil (agen)</strong> bank, bukan pembeli untuk dirinya sendiri. Setelah aset dibeli, kepemilikan ada di bank, lalu bank menjual ke nasabah dengan akad murabahah.',
+    jurnal: null
+  },
+  {
+    id: 20, part: 'b', tag: 'ISAK 101',
+    text: 'Pernyataan yang BENAR tentang perbedaan margin murabahah dan bunga bank konvensional adalah...',
+    options: [
+      'Keduanya sama karena sama-sama dihitung dari pokok pinjaman',
+      'Margin murabahah ditetapkan di awal dan tidak berubah; bunga bisa berfluktuasi mengikuti pasar',
+      'Margin murabahah lebih tinggi dari bunga konvensional',
+      'Margin murabahah boleh berubah jika nasabah terlambat bayar'
+    ],
+    answer: 1,
+    pembahasan: 'Perbedaan fundamental: <strong>Margin murabahah</strong> ditetapkan sekali di awal akad dan <strong>tidak dapat berubah</strong> (fixed) — ini prinsip kepastian dalam syariah. Sedangkan bunga konvensional bisa berfluktuasi (floating rate) mengikuti BI Rate atau pasar. Selain itu, margin terkait dengan transaksi barang nyata, bukan pinjaman uang.',
+    jurnal: null
+  }
+];
+
+let answeredQuestions = {};
+let scoreCorrect = 0;
+let answeredCount = 0;
+
+function buildQuestions() {
+  const partA = questions.filter(q => q.part === 'a');
+  const partB = questions.filter(q => q.part === 'b');
+
+  document.getElementById('questions-a').innerHTML = partA.map(renderQuestion).join('');
+  document.getElementById('questions-b').innerHTML = partB.map(renderQuestion).join('');
+}
+
+function renderQuestion(q) {
+  const letters = ['A', 'B', 'C', 'D'];
+  const optionsHTML = q.options.map((opt, i) => `
+    <button class="option-btn" onclick="selectOption(${q.id}, ${i})" id="opt-${q.id}-${i}">
+      <span class="option-letter">${letters[i]}</span>
+      <span class="option-text">${opt}</span>
+    </button>
+  `).join('');
+
+  const jurnalHTML = q.jurnal ? `<div class="jurnal-box">${q.jurnal}</div>` : '';
+
+  return `
+    <div class="question-card" id="card-${q.id}" style="animation-delay:${(q.id-1)*0.05}s">
+      <div class="question-header">
+        <div class="question-meta">
+          <span class="q-number">Soal ${q.id}</span>
+          <span class="q-tag">${q.tag}</span>
+          <span class="q-status" id="status-${q.id}"></span>
+        </div>
+        <div class="question-text">${q.text}</div>
+      </div>
+      <div class="options-grid">${optionsHTML}</div>
+      <button class="reveal-btn" id="reveal-btn-${q.id}" onclick="togglePembahasan(${q.id})">
+        <span class="reveal-icon">▼</span> Lihat Pembahasan & Jawaban
+      </button>
+      <div class="answer-section" id="answer-${q.id}">
+        <div class="answer-inner">
+          <div class="answer-label">Kunci Jawaban & Pembahasan</div>
+          <div class="answer-correct-badge">✓ Jawaban Benar: ${letters[q.answer]}</div>
+          <div class="pembahasan-box">${q.pembahasan}${jurnalHTML}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(qId, optIdx) {
+  if (answeredQuestions[qId] !== undefined) return;
+
+  const q = questions.find(q => q.id === qId);
+  const isCorrect = optIdx === q.answer;
+  const letters = ['A','B','C','D'];
+
+  answeredQuestions[qId] = { selected: optIdx, correct: isCorrect };
+
+  // Disable all options
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${qId}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIdx && !isCorrect) btn.classList.add('wrong');
+  }
+
+  const card = document.getElementById(`card-${qId}`);
+  const statusEl = document.getElementById(`status-${qId}`);
+
+  if (isCorrect) {
+    card.classList.add('answered-correct');
+    statusEl.textContent = '✅';
+    scoreCorrect++;
+  } else {
+    card.classList.add('answered-wrong');
+    statusEl.textContent = '❌';
+  }
+
+  answeredCount++;
+  updateProgress();
+
+  // Auto-open pembahasan
+  setTimeout(() => openPembahasan(qId), 300);
+}
+
+function togglePembahasan(qId) {
+  const section = document.getElementById(`answer-${qId}`);
+  const btn = document.getElementById(`reveal-btn-${qId}`);
+  section.classList.toggle('open');
+  btn.classList.toggle('active');
+}
+
+function openPembahasan(qId) {
+  const section = document.getElementById(`answer-${qId}`);
+  const btn = document.getElementById(`reveal-btn-${qId}`);
+  section.classList.add('open');
+  btn.classList.add('active');
+}
+
+function updateProgress() {
+  const pct = (answeredCount / 20) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('scoreCount').textContent = `${answeredCount} / 20`;
+  document.getElementById('statAnswered').textContent = answeredCount;
+  document.getElementById('statScore').textContent = scoreCorrect;
+  document.getElementById('submitCount').textContent = `${answeredCount} / 20`;
+
+  const submitBtn = document.getElementById('submitBtn');
+  if (answeredCount === 20) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '🎯 Lihat Nilai Akhir';
+  }
+}
+
+function showFinalScore() {
+  const card = document.getElementById('finalScore');
+  card.classList.add('visible');
+
+  document.getElementById('finalNumber').textContent = scoreCorrect;
+  document.getElementById('finalTotal').textContent = `dari 20 soal benar`;
+
+  const pct = (scoreCorrect / 20) * 100;
+  let grade, message;
+  if (pct >= 90) { grade = 'Sangat Baik — Mumtaz! 🌟'; message = 'Penguasaan materi PSAK 105 & ISAK 101 Anda luar biasa. Pertahankan!'; }
+  else if (pct >= 80) { grade = 'Baik — Jayyid Jiddan! ✨'; message = 'Pemahaman Anda sangat baik. Review beberapa konsep yang masih keliru.'; }
+  else if (pct >= 70) { grade = 'Cukup Baik — Jayyid! 👍'; message = 'Pemahaman dasar sudah bagus. Perkuat lagi jurnal-jurnal akuntansinya.'; }
+  else if (pct >= 60) { grade = 'Cukup — Maqbul! 📖'; message = 'Perlu lebih banyak latihan. Ulangi materi PSAK 105 dan ISAK 101.'; }
+  else { grade = 'Perlu Peningkatan — Rajin Belajar! 💪'; message = 'Jangan menyerah! Baca ulang materi dan coba lagi.'; }
+
+  document.getElementById('finalGrade').textContent = grade;
+  document.getElementById('finalMessage').textContent = message;
+
+  // Grade bars
+  const barsHTML = Array.from({length: 20}, (_, i) =>
+    `<div class="grade-bar ${i < scoreCorrect ? 'filled' : ''}"></div>`
+  ).join('');
+  document.getElementById('gradeBars').innerHTML = barsHTML;
+
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  answeredQuestions = {};
+  scoreCorrect = 0;
+  answeredCount = 0;
+
+  document.getElementById('finalScore').classList.remove('visible');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('scoreCount').textContent = '0 / 20';
+  document.getElementById('statAnswered').textContent = '0';
+  document.getElementById('statScore').textContent = '0';
+  document.getElementById('submitCount').textContent = '0 / 20';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Lihat Nilai Akhir';
+
+  buildQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildQuestions();
+</script>
+
+</body>
+</html>
